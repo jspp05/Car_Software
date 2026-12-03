@@ -42,20 +42,46 @@ class usuarioControllers
     public function editar()
     {
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        $modeloUsuario=new Usuario();
+        $usuario=$modeloUsuario->GetByid($id);
+
+        require_once __DIR__ . "/../views/usuario/editar.php";
+    }
+
+    public function actualizar()
+    {
+        $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+        $tipoDocumento = $_POST['TipoDeDocumento'];
+        $numeroDocumento = $_POST['numeroDocumento'];
+        $nombreUsuario = $_POST['nombreUsuario'];
+        $correo = $_POST['correo'];
+        $telefono = $_POST['telefono'];
+        $direccion = $_POST['dirección'];
+
+        $usuarioModel = new Usuario();
+        $resultado = $usuarioModel->actualizar($id, $tipoDocumento, $numeroDocumento, $nombreUsuario, $correo, $telefono, $direccion);
+        if ($resultado) {
+            echo "Usuario actualizado correctamente.";
+            $this->index();
+        } else {
+            echo "Error al actualizar el usuario.";
+        }
     }
     public function eliminar()
     {
         $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-        if (!$id) { echo "ID de usuario no válido."; return; }
+        
+        if($id){
+            $usuarioModel = new Usuario();
+            $resultado = $usuarioModel->eliminar($id);
 
-        $usuario = new Usuario();
-        try {
-            $usuario->eliminar($id);
-            header("Location: /usuario");   // vuelve a la lista
-            exit;
-        } catch (PDOException $e) {
-            echo "No se pudo eliminar el usuario. Es posible que tenga vehículos u órdenes asociadas.";
+            if ($resultado){
+                header("Location: /usuario");
+                exit();
+            }
         }
-}
+
+        echo "Error al eliminar el usuario.";
+    }
 }
 ?>

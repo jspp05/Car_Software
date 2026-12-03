@@ -37,5 +37,6 @@ class vehiculoControllers
            echo "Error al guardar el vehiculo.";
        }
     }
+
 }
 ?>
