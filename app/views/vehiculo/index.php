@@ -9,6 +9,7 @@
         <th>marca</th>
         <th>modelo</th>
         <th>color</th>
+        <th>Acciones</th>
 
     </tr>
     <?php foreach ($vehiculos as $vehiculo): ?>
@@ -19,6 +20,13 @@
         <td><?= $vehiculo["marca"]?> </td>
         <td><?= $vehiculo["modelo"]?> </td>
         <td><?= $vehiculo["color"]?> </td>
+        <td><a href="/editar/vehiculo?id=<?= $vehiculo["id"] ?>">Editar</a>
+          <form action="/eliminar/vehiculo" method="POST" style="display:inline"
+            onsubmit="return confirm('¿Estás seguro de que deseas eliminar este vehiculo?');">
+            <input type="hidden" name="id" value=<?= $vehiculo["id"] ?>>
+            <button type="submit">Eliminar</button>
+          </form>
+        </td>
       </tr>
     <?php endforeach; ?>
 </table>

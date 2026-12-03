@@ -68,7 +68,7 @@ class vehiculoControllers
 
     public function eliminar()
     {
-        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
         if ($id) {
             $vehiculoModel = new Vehiculo();
             $resultado = $vehiculoModel->eliminar($id);

@@ -17,13 +17,13 @@
       <tr>
 
         <td><?= $usuario["id"]?> </td>
-        <td><?= $usuario["TipoDeDocumento"]?> </td>
-        <td><?= $usuario["numeroDocumento"]?> </td>
-        <td><?= $usuario["nombreUsuario"]?> </td>
+        <td><?= $usuario["tipo_documento"]?> </td>
+        <td><?= $usuario["numero_documento"]?> </td>
+        <td><?= $usuario["nombre_usuario"]?> </td>
         <td><?= $usuario["telefono"]?> </td>
         <td><?= $usuario["correo"]?> </td>
         <td><?= $usuario["direccion"]?> </td>
-        <td> <a href="/usuario/editar/<?= $usuario["id"] ?>">Editar</a> </td>
+        <td> <a href="/editar/usuario?id=<?= $usuario["id"] ?>">Editar</a> </td>
         <td>
             <form method="POST" action="/usuario/eliminar">
                 <input type="hidden" name="id" value="<?= $usuario["id"] ?>">
