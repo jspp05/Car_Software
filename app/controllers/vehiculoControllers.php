@@ -38,5 +38,46 @@ class vehiculoControllers
        }
     }
 
+    public function editar()
+    {
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        $modeloVehiculo=new Vehiculo();
+        $vehiculo=$modeloVehiculo->getByid($id);
+
+        require_once __DIR__ . "/../views/vehiculo/editar.php";
+    }
+
+    public function actualizar()
+    {
+        $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+        $placa = $_POST['placa'];
+        $marca = $_POST['marca'];
+        $modelo = $_POST['modelo'];
+        $color = $_POST['color'];
+
+        $vehiculoModel = new Vehiculo();
+        $resultado = $vehiculoModel->actualizar($id, $placa, $marca, $modelo, $color);
+
+        if ($resultado) {
+            echo "Vehiculo actualizado correctamente.";
+            $this->index();
+        } else {
+            echo "Error al actualizar el vehiculo.";
+        }
+    }
+
+    public function eliminar()
+    {
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        if ($id) {
+            $vehiculoModel = new Vehiculo();
+            $resultado = $vehiculoModel->eliminar($id);
+            if ($resultado) {
+                header("Location: /vehiculo");
+                exit;
+            } 
+        }
+
+    }
 }
 ?>
